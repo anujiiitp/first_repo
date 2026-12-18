@@ -55,7 +55,7 @@ For Jira Cloud, configure an approved Jira MCP server in VS Code/Copilot using y
 
 ## Hooks and safety
 
-`.github/hooks/safety-guard.json` registers a `preToolUse` hook. Its Node script denies recognized high-impact commands (push, PR creation, merge, force push, destructive filesystem commands) so a human must perform those operations outside agent execution. It is intentionally conservative and is not a security boundary. Review and test it in your own VS Code/Copilot version. Hooks are preview/runtime-dependent and require a trusted workspace.
+`.github/hooks/safety-guard.json` registers a `preToolUse` hook. Its Node script allows branch pushes and PR creation after the PR workflow's human-authorization gate, while denying merge and destructive commands. It is intentionally conservative and is not a security boundary. Review and test it in your own VS Code/Copilot version. Hooks are preview/runtime-dependent and require a trusted workspace.
 
 To disable the hook, remove or rename the JSON config after understanding the impact. Do not treat hook enforcement as a substitute for GitHub branch protection, repository permissions, CODEOWNERS, CI required checks, or human review.
 

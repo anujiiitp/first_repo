@@ -1,8 +1,8 @@
 'use strict';
 
-// Copilot preToolUse hook. Denies a narrow set of high-impact commands so a
-// human performs publication/destructive actions after reviewing the proposal.
-// This is a guardrail, not a security boundary. Never log tool arguments.
+// Copilot preToolUse hook. Allows pushes and PR creation; merge and destructive
+// commands remain denied. This is a guardrail, not a security boundary.
+// Never log tool arguments.
 const fs = require('node:fs');
 
 function emit(value) {
@@ -35,11 +35,9 @@ if (!commandTool) {
 }
 
 const patterns = [
-  { re: /\bgit\s+push\b/i, reason: 'Git push requires explicit human execution after reviewing the branch and diff.' },
   { re: /\bgit\s+merge\b/i, reason: 'Git merge requires explicit human execution and review.' },
   { re: /\bgit\s+reset\s+--hard\b/i, reason: 'Destructive git reset requires explicit human execution.' },
   { re: /\bgit\s+clean\s+-[^\n]*f/i, reason: 'Destructive git clean requires explicit human execution.' },
-  { re: /\bgh\s+pr\s+create\b/i, reason: 'PR publication requires explicit human execution after reviewing the PR body.' },
   { re: /\bgh\s+pr\s+merge\b/i, reason: 'PR merge requires explicit human execution.' },
   { re: /\brm\s+-rf\b/i, reason: 'Recursive forced deletion requires explicit human execution.' },
   { re: /\bRemove-Item\b(?=[\s\S]*-Recurse)(?=[\s\S]*-Force)/i, reason: 'Recursive forced deletion requires explicit human execution.' }

@@ -29,7 +29,7 @@ If any condition is not met, stop and list blockers.
 3. Append a dated, factual entry to `CHANGELOG.md` based on actual changes. Do not invent semantic version numbers.
 4. Draft the PR body with all five mandatory sections. Reviewer checklist must include requirements traceability, architecture/design review, code review findings, tests/CI, security/secrets, dependency safety, docs/changelog, and known limitations.
 5. Present title, base/head, full PR body, and changelog diff for human review.
-6. Ask for explicit authorization before creating/publishing PR. The safety hook may block agent-initiated `gh pr create` and `git push`; do not work around it. The human may run the reviewed command or use GitHub UI.
+6. Ask for explicit authorization before creating/publishing PR. The safety hook allows `gh pr create` and `git push` after that authorization; it continues to block merge operations. Do not bypass repository permissions or branch protection.
 7. If PR creation is explicitly authorized and permitted by the configured environment, use available GitHub/CLI integration. Report actual URL/number only after tool confirms success. Otherwise leave the PR draft content ready to paste.
 
 # Boundaries

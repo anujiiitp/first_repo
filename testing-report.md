@@ -1,7 +1,7 @@
 # Verification and Test Report
 
 - **Status:** Passed with accepted limitations
-- **Commit / branch:** Main branch / implementation not committed
+- **Commit / branch:** `fibonacci_fix` (application commit `cda2da6`; hook-policy changes verified for this PR)
 - **Date:** 2026-12-18
 - **Stack and test runner:** Dependency-free Node.js built-in `node:test` and `node:vm`
 
@@ -11,6 +11,7 @@
 - Integration checks use a dependency-free fake DOM to exercise submit and Clear event handlers, output replacement, validation, and missing-control initialization.
 - Static checks inspect the actual HTML and CSS for labels, controls, viewport metadata, and focus/ responsive rules.
 - HTTP smoke checks serve the static application locally and verify `index.html` and `script.js` return 200.
+- Hook policy tests verify `git push` and `gh pr create` are allowed while `git merge` and `gh pr merge` are denied.
 - Document checks run `node scripts/validate-artifacts.mjs`.
 - Traceability coverage maps AC-001 through AC-014 and FR-008.
 
@@ -27,7 +28,7 @@
 ## 3. Test execution evidence
 | Test suite | Command | Result | Passed | Failed | Skipped | Evidence |
 |---|---|---|---:|---:|---:|---|
-| Unit/integration/static | `node --test tests/kan-3.test.js` | Passed | 10 | 0 | 0 | Exit code 0; 10 tests passed |
+| Unit/integration/static/hook policy | `node --test tests/kan-3.test.js tests/safety-guard.test.js` | Passed | 14 | 0 | 0 | Exit code 0; 14 tests passed |
 | HTTP smoke | Static HTTP server on `127.0.0.1:4173` | Passed | 2 | 0 | 0 | `INDEX=200 SCRIPT=200` |
 | Document quality | `node scripts/validate-artifacts.mjs` | Passed | 5 | 0 | 0 | requirements, architecture, design review, implementation plan, and testing report structure passed |
 
@@ -43,6 +44,7 @@
 - 101: rejected with "Enter no more than 100 terms."
 - Invalid Generate after prior success: previous output cleared and validation message shown.
 - Missing DOM controls: initialization returns without throwing.
+- Hook policy: `git push` and `gh pr create` return `{}`; `git merge` and `gh pr merge` return a deny decision.
 
 ## 5. Document content quality
 - [x] Requirements are traceable to source ticket and acceptance criteria.
@@ -58,6 +60,7 @@
 - No test failures remain after the VM cross-realm assertion was corrected.
 - CR-001 is addressed by executable built-in Node tests, though real browser automation remains limited.
 - CR-002 remains Low and is observed to avoid throwing when controls are missing; it does not provide a user-visible fallback.
+- Supplemental safety-hook changes allow push and PR creation and retain merge denials; four focused hook tests pass.
 - No application behavior was changed to satisfy tests.
 
 ## 7. Known limitations

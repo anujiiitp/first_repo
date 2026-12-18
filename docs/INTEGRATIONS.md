@@ -12,7 +12,7 @@ If no integration is connected:
 Use read-only Jira permissions unless write-back is explicitly required. This pipeline does not write to Jira.
 
 ## GitHub / PR
-The PR agent can prepare a complete PR body and changelog locally. If `gh` is installed and authenticated, it may inspect repository state and prepare a PR command. The safety hook blocks agent-initiated PR creation and push operations; the human runs the final command after reviewing the body. Alternatively create the PR through GitHub UI.
+The PR agent can prepare a complete PR body and changelog locally. After explicit human authorization, if `gh` is installed and authenticated, it may push the reviewed branch and create the PR. The safety hook allows `git push` and `gh pr create`, while continuing to block merge commands. Alternatively create the PR through GitHub UI.
 
 Recommended repository controls:
 - Protect the default branch.
