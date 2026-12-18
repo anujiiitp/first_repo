@@ -1,7 +1,7 @@
 # Verification and Test Report
 
 - **Status:** Passed with accepted limitations
-- **Commit / branch:** `fibonacci_fix` (application commit `cda2da6`; hook-policy changes verified for this PR)
+- **Commit / branch:** `fibonacci_fix`; published for review as [PR #2](https://github.com/anujiiitp/first_repo/pull/2)
 - **Date:** 2026-12-18
 - **Stack and test runner:** Dependency-free Node.js built-in `node:test` and `node:vm`
 
@@ -51,7 +51,7 @@
 - [x] Architecture matches approved requirements and decisions.
 - [x] Design review findings have dispositions.
 - [x] Plan tasks are dependency ordered and blockers identified.
-- [ ] PR description contains all required sections. PR stage has not started.
+- [x] PR description contains all required sections. PR #2 was created and verified open on 2026-12-18.
 - [x] `Not Found`, `Unknown`, and out-of-scope items are disclosed.
 - [x] No contradictory status, fabricated evidence, or unresolved placeholders presented as facts.
 
