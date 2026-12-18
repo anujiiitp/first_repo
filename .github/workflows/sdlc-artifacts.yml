@@ -1,0 +1,24 @@
+name: SDLC artifact structure
+
+on:
+  pull_request:
+    paths:
+      - 'requirements.md'
+      - 'architecture.md'
+      - 'design-review.md'
+      - 'impl-plan.md'
+      - 'testing-report.md'
+      - '.github/agents/**'
+      - 'scripts/validate-artifacts.mjs'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate SDLC artifact structure
+        run: node scripts/validate-artifacts.mjs

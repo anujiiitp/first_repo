@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fibonacci Series Generator</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="generator" aria-labelledby="app-title">
+        <h1 id="app-title">Fibonacci Series Generator</h1>
+
+        <form id="fibonacci-form" novalidate>
+          <div class="field">
+            <label for="term-count">Number of terms</label>
+            <input
+              id="term-count"
+              name="term-count"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              aria-describedby="validation-message"
+              placeholder="Enter 1 through 100"
+            >
+          </div>
+
+          <p id="validation-message" class="validation" role="alert" aria-live="polite"></p>
+
+          <div class="actions">
+            <button type="submit" id="generate-button">Generate</button>
+            <button type="button" id="clear-button">Clear</button>
+          </div>
+        </form>
+
+        <section class="result" aria-labelledby="result-title">
+          <h2 id="result-title">Generated series</h2>
+          <output id="series-output" aria-live="polite"></output>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
